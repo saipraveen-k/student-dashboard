@@ -12,7 +12,9 @@ export interface AuthRequest extends Request {
   user?: AuthUser;
 }
 
-export const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-me';
+// No fallback: a default in a public repo would let anyone sign an admin token.
+if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is not set. Add it to backend/.env.');
+export const JWT_SECRET: string = process.env.JWT_SECRET;
 export const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '8h';
 
 export function signToken(user: AuthUser): string {

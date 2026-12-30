@@ -91,11 +91,11 @@ cd backend
 npm install
 cp .env.example .env         # then set JWT_SECRET
 npx prisma migrate deploy    # creates the tables
-npm run seed                 # optional: 96 demo students + demo logins
+npm run seed                 # optional: 96 demo students + demo logins (set SEED_PASSWORD first)
 npm run dev                  # http://localhost:5000
 ```
 
-Demo logins created by the seed script (password `Password@123`):
+Demo logins created by the seed script, using the `SEED_PASSWORD` you set in `backend/.env`:
 
 | Role | Email |
 |---|---|

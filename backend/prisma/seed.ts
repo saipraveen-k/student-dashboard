@@ -13,7 +13,9 @@ const rand = () => ((state = (state * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 const sgpa = (base: number) => Math.min(10, Math.max(3.5, Math.round((base + (rand() - 0.5) * 2) * 100) / 100));
 
 async function main() {
-  const password = await bcrypt.hash('Password@123', 10);
+  const plain = process.env.SEED_PASSWORD ?? '';
+  if (plain.length < 12) throw new Error('Set SEED_PASSWORD in backend/.env to 12 characters or more.');
+  const password = await bcrypt.hash(plain, 10);
   await prisma.user.upsert({ where: { email: 'admin@college.edu' }, update: {},
     create: { email: 'admin@college.edu', password_hash: password, role: 'admin' } });
   const faculty = await prisma.user.upsert({ where: { email: 'faculty@college.edu' }, update: {},
@@ -47,7 +49,7 @@ async function main() {
   }
   await prisma.user.upsert({ where: { email: 'student@college.edu' }, update: {},
     create: { email: 'student@college.edu', password_hash: password, role: 'student' } });
-  console.log(`Seeded ${n} students. Logins (password Password@123): admin@college.edu, faculty@college.edu, student@college.edu`);
+  console.log(`Seeded ${n} students. Logins (password is SEED_PASSWORD): admin@college.edu, faculty@college.edu, student@college.edu`);
 }
 
 main().finally(() => prisma.$disconnect());
